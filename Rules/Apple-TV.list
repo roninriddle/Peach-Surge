@@ -1,0 +1,14 @@
+# General Apple TV services. Apply after Apple-VOD.list.
+DOMAIN,tv.applemusic.com
+DOMAIN-SUFFIX,tv.apple.com
+DOMAIN-SUFFIX,fitness.apple.com
+DOMAIN,uts-api.itunes.apple.com
+DOMAIN,cma2.itunes.apple.com
+DOMAIN,play-edge.itunes.apple.com
+DOMAIN,np-edge.itunes.apple.com
+DOMAIN,hls.itunes.apple.com
+DOMAIN,hls-amt.itunes.apple.com
+DOMAIN,hls-svod.itunes.apple.com
+DOMAIN,hls-svod-aoc.itunes.apple.com
+DOMAIN,hls-ssl.itunes.apple.com
+DOMAIN,hls-streaming.cdn-apple.com

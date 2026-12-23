@@ -1,0 +1,3 @@
+# Match these exact hosts before Apple-TV.list.
+DOMAIN,vod-ap-aoc.tv.apple.com
+DOMAIN,vod-ak-aoc.tv.apple.com

@@ -1,0 +1,40 @@
+name: Update OpenAI Voice
+
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: update-openai-voice
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Run offline tests
+        run: python3 -B -m unittest -v
+      - name: Check official address list
+        run: python3 -B update_voice.py
+      - name: Commit only the verified list
+        shell: bash
+        run: |
+          set -euo pipefail
+          file=Rules/OpenAI-Voice.list
+          if git diff --quiet -- "$file"; then
+            exit 0
+          fi
+          git diff --check -- "$file"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$file"
+          git commit -m "Refresh OpenAI Voice addresses" -- "$file"
+          git push origin "HEAD:$GITHUB_REF"
